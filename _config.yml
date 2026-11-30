@@ -1,0 +1,28 @@
+title: Radical Minds Academy
+tagline: School differently.
+description: RadAcad is a student co-working and learning community in Jackson, Wyoming.
+url: https://www.radicalmindsacademy.org
+# While the site is a preview at garrettausten.github.io/radicalmindsacademy, baseurl is set.
+# At launch on radicalmindsacademy.org, change it to "".
+baseurl: "/radicalmindsacademy"
+
+# Contact details used in the header, footer, and contact sections.
+email: garrett.austen@radicalmindsacademy.org
+phone: (307) 200-8928
+phone_link: "3072008928"
+address_line1: 62 Redmond St
+address_line2: Jackson, WY 83001
+hours:
+  - Monday–Thursday, 8:30am–6:30pm
+  - Friday, 8:30am–3:30pm
+book_visit_url: https://calendar.app.google/Eg5DYZpbSWQLf7nQ7
+directions_url: https://www.google.com/maps/dir/?api=1&destination=62+Redmond+St,+Jackson,+WY+83001
+facebook_url: https://www.facebook.com/radicalmindsacademy/
+
+# Where images live. This points at Squarespace for now and will switch to /assets/img once the images are copied over.
+img: https://images.squarespace-cdn.com/content/v1/67294ec369719d17500ac9d0
+
+exclude:
+  - CLAUDE.md
+  - README.md
+  - tools

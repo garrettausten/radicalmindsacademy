@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<article class="section post">
+  <div class="container narrow">
+    <p class="post-meta"><a href="{{ site.baseurl }}/blog">Blog</a> · {{ page.date | date: "%B %-d, %Y" }}</p>
+    <h1 class="display purple">{{ page.title }}</h1>
+    <div class="prose">
+      {{ content }}
+    </div>
+  </div>
+</article>

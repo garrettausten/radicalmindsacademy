@@ -1,0 +1,22 @@
+---
+layout: default
+title: Blog
+description: News and stories from Radical Minds Academy in Jackson, Wyoming.
+permalink: /blog
+---
+<section class="section">
+  <div class="container">
+    <h1 class="display gradient center">RadAcad Blog</h1>
+    <div class="post-list">
+      {% for post in site.posts %}
+      <a class="post-card" href="{{ post.url | relative_url }}">
+        {% if post.image != "" %}<img src="{{ post.image | replace: 'http://', 'https://' }}" alt="" loading="lazy">{% endif %}
+        <div>
+          <p class="post-meta">{{ post.date | date: "%B %-d, %Y" }}</p>
+          <h2>{{ post.title }}</h2>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

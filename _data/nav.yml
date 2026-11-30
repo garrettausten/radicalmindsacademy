@@ -1,0 +1,26 @@
+# The main menu. Edit this file to add, remove, or rename menu items.
+- title: Home
+  url: /
+- title: Admissions
+  children:
+    - { title: Education Plans, url: /education-plans }
+    - { title: Enrollment Process, url: /how-to-enroll }
+    - { title: Get Started, url: /getstarted }
+    - { title: 2026–27 Calendar, url: /202627-calendar }
+    - { title: Scholarship Foundation, url: "https://www.radacadfoundation.org" }
+- title: Afterschool Clubs
+  children:
+    - { title: After School Fall, url: /after-school-fall }
+    - { title: After School Winter, url: /after-school-winter }
+    - { title: After School Spring, url: /after-school-spring }
+- title: Daytime Clubs
+  url: /daytime-clubs
+- title: Daytime Classes
+  children:
+    - { title: Daytime Fall, url: /daytime-fall }
+    - { title: Daytime Spring, url: /daytime-spring }
+- title: Resources
+  children:
+    - { title: Blogs and Articles, url: /blogs-and-articles }
+    - { title: About Our L3C Status, url: /about-our-l3c-status }
+    - { title: Partnerships, url: /partnerships }

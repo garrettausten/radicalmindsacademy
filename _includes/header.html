@@ -1,0 +1,29 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="{{ site.baseurl }}/" aria-label="Radical Minds Academy home">
+      <img src="{{ site.img }}/ce9450bd-abed-4d7f-9a2d-1ea0e0fe5a7e/RadAcad+Logo+-+Header+%28Logo%29.png?format=750w" alt="Radical Minds Academy. School differently.">
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span><span class="sr">Menu</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        {% for item in site.data.nav %}
+          {% if item.children %}
+          <li class="has-dropdown">
+            <button class="dropdown-toggle" aria-expanded="false">{{ item.title }}<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor"/></svg></button>
+            <ul class="dropdown">
+              {% for child in item.children %}
+              <li><a href="{% unless child.url contains '://' %}{{ site.baseurl }}{% endunless %}{{ child.url }}">{{ child.title }}</a></li>
+              {% endfor %}
+            </ul>
+          </li>
+          {% else %}
+          <li><a href="{{ site.baseurl }}{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+      <a class="btn btn-teal header-cta" href="https://www.tetontutors.org/">tetontutors.org</a>
+    </nav>
+  </div>
+</header>

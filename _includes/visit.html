@@ -1,0 +1,23 @@
+<section class="section visit">
+  <div class="container visit-grid">
+    <div>
+      <h2 class="visit-title">Come see RadAcad</h2>
+      <div class="visit-row">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <p>{{ site.address_line1 }}<br>{{ site.address_line2 }}</p>
+      </div>
+      <div class="visit-row">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <p>{% for line in site.hours %}{{ line }}<br>{% endfor %}<small>Visits by appointment</small></p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-teal" href="{{ site.directions_url }}">Get Directions</a>
+        <a class="btn btn-outline" href="{{ site.book_visit_url }}">Book a Visit</a>
+      </div>
+    </div>
+    <div class="map">
+      <iframe title="Map to Radical Minds Academy" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2890.713506466961!2d-110.7677498234149!3d43.46765056461993!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x53531bafe3af79e3%3A0xe4311d10135224a3!2s62%20Redmond%20St%2C%20Jackson%2C%20WY%2083001!5e0!3m2!1sen!2sus!4v1709100000000!5m2!1sen!2sus"></iframe>
+    </div>
+  </div>
+</section>
