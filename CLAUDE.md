@@ -22,7 +22,8 @@ Staff edit it by asking Claude. Read this whole file before changing anything.
 5. Keep custom code blocks (`<div class="custom-code">`) intact unless the request is about them.
 6. Change only what was asked. Don't restyle or rewrite other sections.
 7. Spring classes are members-only. They have no online enroll buttons.
-8. Tutor bios live on tetontutors.org, not here. Link to `https://www.tetontutors.org/<first-name>`.
+8. Club and class sign-ups go through LogPose, not Teachworks. Each club's button links to its page at `https://app.logpose.live/enroll/teton-tutors/<club-name>`. If a club has no LogPose page yet, link to `https://app.logpose.live/enroll/teton-tutors`.
+9. Tutor bios live on tetontutors.org, not here. Link to `https://www.tetontutors.org/<first-name>`.
 
 ## Voice
 
