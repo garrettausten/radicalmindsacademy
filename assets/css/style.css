@@ -242,3 +242,18 @@ h2.display { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
 /* Text over background photos sits on a white card, like the original */
 .sq.has-bg .band { background: rgba(255,255,255,.95); color: var(--ink); border-radius: 22px; padding: 32px; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
 .sq.has-bg .band + .band { margin-top: -10px; }
+
+/* Class pages: matching card photos and small price lines */
+.btn { white-space: nowrap; }
+.class-page .band.cols .col:first-child { flex: 0 0 34% !important; }
+.class-page .band.cols .col:first-child .img img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; }
+.sq .price { font-weight: 600; color: var(--teal); font-size: 1rem; margin-top: 12px; }
+.sq .subhead { font-weight: 600; font-size: 1.05rem; margin-top: 1em; }
+
+/* Partner cards */
+.partner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
+.partner-card { background: #fff; border-radius: 18px; padding: 26px 22px; box-shadow: 0 6px 20px rgba(0,0,0,.08); color: var(--ink); }
+.partner-card img { height: 90px; width: auto; max-width: 100%; object-fit: contain; margin: 0 auto 14px; }
+.partner-card h3 { font-size: 1.25rem; color: var(--teal); }
+.partner-card p { font-size: .95rem; margin: 0; }
+.partner-card .logo-text { display: grid; place-items: center; height: 90px; margin-bottom: 14px; font-family: var(--head); font-size: 1.4rem; color: var(--purple); text-align: center; }
