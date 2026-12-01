@@ -293,3 +293,10 @@ h2.display { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
   .site-nav a, .dropdown-toggle { font-size: .98rem; }
   .site-nav a.header-cta { padding: 13px 18px; }
 }
+
+/* Desktop dropdowns: drop below the header bar instead of covering it, and only one shows at a time */
+@media (min-width: 1241px) {
+  .dropdown { top: calc(100% + 31px); border-radius: 0 0 8px 8px; }
+  .dropdown::before { content: ""; position: absolute; left: 0; right: 0; top: -31px; height: 31px; }
+  .site-nav:has(.has-dropdown:hover) .has-dropdown.open:not(:hover) .dropdown { display: none; }
+}
