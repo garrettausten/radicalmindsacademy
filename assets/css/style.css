@@ -260,3 +260,8 @@ h2.display { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
 .partner-card .logo-dark { display: block; background: var(--footer); border-radius: 12px; padding: 10px; margin-bottom: 14px; }
 .partner-card .logo-dark img { margin-bottom: 0; }
 .logo-img img { max-width: 260px; margin: 0 auto 18px; }
+
+/* Header button keeps its color */
+.site-nav a.header-cta { padding: 16px 26px; border-radius: 6px; font-weight: 700; text-transform: none; letter-spacing: 0; }
+.site-nav a.btn-teal { background: var(--teal-btn); color: #fff !important; }
+.site-nav a.btn-yellow { background: var(--yellow); color: #222 !important; font-family: var(--body); }
