@@ -59,10 +59,12 @@ permalink: /
 <section class="section smarter">
   <div class="container split">
     <div class="video-wrap">
-      {% comment %} The RadAcad commercial. It still streams from Squarespace; move it to YouTube or Vimeo before canceling Squarespace. {% endcomment %}
-      <video id="promo-video" controls playsinline preload="none"
-        poster="{{ site.img }}/4c3a91d0-d78d-45c5-bbac-cdf6674cd397/Screenshot+2026-08-24+6.02.24+PM.png?format=1000w"
-        data-hls="https://video.squarespace-cdn.com/content/v1/67294ec369719d17500ac9d0/1dfd4d97-205d-46f3-9c84-9266078139b8/playlist.m3u8"></video>
+      {% comment %} The 1:33 RadAcad commercial, stored in the site. {% endcomment %}
+      <video id="promo-video" controls playsinline preload="metadata"
+        poster="{{ site.baseurl }}/assets/video/radacad-commercial-poster.jpg"
+        aria-label="RadAcad commercial">
+        <source src="{{ site.baseurl }}/assets/video/radacad-commercial.mp4" type="video/mp4">
+      </video>
     </div>
     <div class="on-dark">
       <h2 class="display"><span class="green">A</span> Smarter <span class="green">Way to Learn</span></h2>
