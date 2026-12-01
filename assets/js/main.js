@@ -41,3 +41,8 @@ document.querySelectorAll('video[data-hls]').forEach((v) => {
     document.head.appendChild(s);
   });
 });
+
+// Respect "reduce motion": show the still image instead of the moving hero video
+if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.hero-video').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+}

@@ -5,7 +5,12 @@ permalink: /
 ---
 <section class="hero">
   <div class="hero-media">
-    <img src="{{ site.img }}/76af0bb5-6873-4ea4-bbca-eb24a7fc22f1/SACKETTJOEY_RadAcad_December2025-67.jpg?format=2500w" alt="Students building robots with an instructor at RadAcad">
+    {% comment %} 30-second RadAcad banner video. It plays muted on a loop, like the old site. {% endcomment %}
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata"
+      poster="{{ site.baseurl }}/assets/video/hero-poster.jpg"
+      aria-label="Video of Radical Minds Academy in Jackson">
+      <source src="{{ site.baseurl }}/assets/video/hero.mp4" type="video/mp4">
+    </video>
   </div>
   <svg class="wave" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 V10 C240 40 480 0 720 12 S1200 40 1440 6 V40Z" fill="#fff"/></svg>
 </section>
