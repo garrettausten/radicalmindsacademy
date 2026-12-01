@@ -269,3 +269,27 @@ h2.display { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
 /* Homepage hero video */
 .hero-media .hero-video { display: block; width: 100%; height: min(75vh, 680px); object-fit: cover; background: #000; }
 .hero-media .hero-video { object-position: center center; }
+
+/* Header menu: one clean row; switches to the menu button on narrower screens */
+.header-inner { max-width: 1320px; }
+.site-nav > ul { max-width: none; flex-wrap: nowrap; gap: 26px; }
+.site-nav a, .dropdown-toggle { white-space: nowrap; }
+@media (max-width: 1240px) {
+  .menu-toggle { display: flex; }
+  .site-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; flex-direction: column; align-items: stretch; padding: 16px 24px 24px; box-shadow: 0 8px 20px rgba(0,0,0,.1); }
+  .site-nav.open { display: flex; }
+  .site-nav > ul { flex-direction: column; gap: 14px; }
+  .dropdown { position: static; box-shadow: none; padding: 4px 0 0 12px; }
+  .has-dropdown:hover .dropdown { display: none; }
+  .has-dropdown.open .dropdown { display: block; }
+  .header-cta { align-self: flex-start; margin-top: 8px; }
+}
+.brand { flex-shrink: 0; }
+@media (min-width: 1241px) and (max-width: 1380px) {
+  .header-inner { padding: 12px 24px; gap: 18px; }
+  .brand img { height: 62px; }
+  .site-nav { gap: 18px; }
+  .site-nav > ul { gap: 18px; }
+  .site-nav a, .dropdown-toggle { font-size: .98rem; }
+  .site-nav a.header-cta { padding: 13px 18px; }
+}
