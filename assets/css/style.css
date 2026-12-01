@@ -268,3 +268,4 @@ h2.display { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
 
 /* Homepage hero video */
 .hero-media .hero-video { display: block; width: 100%; height: min(75vh, 680px); object-fit: cover; background: #000; }
+.hero-media .hero-video { object-position: center center; }
