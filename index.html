@@ -6,7 +6,7 @@ permalink: /
 <section class="hero">
   <div class="hero-media">
     {% comment %} 30-second RadAcad banner video. It plays muted on a loop, like the old site. {% endcomment %}
-    <video class="hero-video" autoplay muted loop playsinline preload="metadata"
+    <video class="hero-video" style="display:block;width:100%;height:min(75vh,680px);object-fit:cover;object-position:center" autoplay muted loop playsinline preload="metadata"
       poster="{{ site.baseurl }}/assets/video/hero-poster.jpg"
       aria-label="Video of Radical Minds Academy in Jackson">
       <source src="{{ site.baseurl }}/assets/video/hero.mp4" type="video/mp4">
