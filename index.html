@@ -103,22 +103,6 @@ permalink: /
 </section>
 
 <section class="section">
-  <div class="container">
-    <h2 class="display gradient center">RadAcad Online School Partners</h2>
-    <div class="logo-marquee" aria-label="Online school partners">
-      <div class="logo-track">
-        {% assign partners = "https://www.iclacademy.org/|782700e9-c5c8-4b0e-99d7-1b83dfdc03f4/1715620352479.jpg|ICL Academy,https://virtualpreparatoryacademy.com/|5dfd76ef-23bd-4bdb-8d6e-4798bb6bf002/VirtualPrep-HorizontalLogo.Washington.pdf.jpg|Virtual Preparatory Academy,https://aeonschool.org/|a2a6cf73-edfb-47c3-9594-512b264832a8/Screenshot%2B2024-10-16%2B163220.jpg|Aeon School" | split: "," %}
-        {% for round in (1..2) %}
-          {% for p in partners %}{% assign parts = p | split: "|" %}
-          <a href="{{ parts[0] }}"{% if round == 2 %} aria-hidden="true" tabindex="-1"{% endif %}><img src="{{ icon }}/{{ parts[1] }}" alt="{{ parts[2] }}"></a>
-          {% endfor %}
-        {% endfor %}
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
   <div class="container narrow center">
     <h2 class="display gradient">Daily Group Activities – Learn, Play, Connect!</h2>
     <p>At <strong>Radical Minds Academy</strong>, education goes beyond the classroom. We believe in fostering connection, adventure, and friendships that last a lifetime.</p>
