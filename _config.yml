@@ -19,10 +19,16 @@ book_visit_url: https://calendar.app.google/Eg5DYZpbSWQLf7nQ7
 directions_url: https://www.google.com/maps/dir/?api=1&destination=62+Redmond+St,+Jackson,+WY+83001
 facebook_url: https://www.facebook.com/radicalmindsacademy/
 
+# The Google Apps Script web app that receives the contact form and plan builder.
+# Paste its /exec address here after deploying apps-script/Code.gs (see apps-script/README.md).
+# Leave it empty and the forms run in preview mode: nothing is sent.
+google_script_url: ""
+
 # Where images live. This points at Squarespace for now and will switch to /assets/img once the images are copied over.
 img: https://images.squarespace-cdn.com/content/v1/67294ec369719d17500ac9d0
 
 exclude:
   - CLAUDE.md
+  - apps-script
   - README.md
   - tools

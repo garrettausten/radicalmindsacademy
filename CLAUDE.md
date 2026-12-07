@@ -36,10 +36,25 @@ The site should sound like Garrett wrote it. A parent should believe he did.
 - Format times the same way everywhere: `8:30 am – 10:00 am`.
 - The main contact email is garrett.austen@radicalmindsacademy.org.
 
+## Plan builder and forms
+
+- The plan builder on Education Plans lives in `assets/plan-builder/`. It is a copy of Hannah's builder (github.com/garrettausten/radacad-plan-builder), which still runs the live Squarespace site. Never change Hannah's repository from here.
+- Prices, plans, classes, and subjects for the builder are all in `assets/plan-builder/plans.json`.
+- The plan builder and the homepage contact form both send to the Google Apps Script in `apps-script/`. Setup steps are in `apps-script/README.md`. Until its address is filled in (`google_script_url` in `_config.yml` and `"endpoint"` in `plans.json`), both forms run in preview mode and send nothing.
+
+## The current project (December 2026)
+
+This site is being built in parallel with the live Squarespace site and will replace it over winter break. Until then:
+
+- The live site at radicalmindsacademy.org stays on Squarespace and must not be changed from here.
+- The preview is at https://garrettausten.github.io/radicalmindsacademy/.
+- The job right now is to make this site match the live site page by page, except for fixes Garrett has asked for on purpose: the Daytime Spring fixes, no Laurel Springs, no old monthly prices on Partnerships, no scrolling partner logo banner, LogPose sign-up links, and the radicalmindsacademy.org email.
+- When someone reports a difference, compare the same page on both sites, fix only that difference, and say what changed.
+
 ## Brand
 
 - Colors: purple `#a160a8`, teal `#23978d`, bright green `#12e012`, dark footer green `#03332f`.
-- Fonts: Zilla Slab for headings and Poppins for body text.
+- Fonts: Zilla Slab for headings and Poppins for body text. (The Squarespace site uses Mokoko for headings, an Adobe font that only loads on Squarespace. Zilla Slab is the free stand-in.)
 
 ## Before you finish
 

@@ -300,3 +300,11 @@ h2.display { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
   .dropdown::before { content: ""; position: absolute; left: 0; right: 0; top: -31px; height: 31px; }
   .site-nav:has(.has-dropdown:hover) .has-dropdown.open:not(:hover) .dropdown { display: none; }
 }
+.contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.form-status { margin: 0; font-weight: 600; color: var(--teal); }
+
+/* Newer / older links at the bottom of blog posts */
+.post-nav { display: flex; justify-content: space-between; gap: 20px; margin-top: 48px; padding-top: 24px; border-top: 1px solid #ddd; }
+.post-nav a { text-decoration: none; color: var(--ink); font-family: var(--head); font-size: 1.15rem; max-width: 45%; }
+.post-nav a small { display: block; font-family: var(--body); font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.post-nav .older { text-align: right; margin-left: auto; }

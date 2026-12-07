@@ -3,10 +3,14 @@ layout: default
 ---
 <article class="section post">
   <div class="container narrow">
-    <p class="post-meta"><a href="{{ site.baseurl }}/blog">Blog</a> · {{ page.date | date: "%B %-d, %Y" }}</p>
+    <p class="post-meta"><a href="{{ site.baseurl }}/blog">Blog</a> · {{ page.date | date: "%B %-d, %Y" }}{% if page.author %} · By {{ page.author }}{% endif %}</p>
     <h1 class="display purple">{{ page.title }}</h1>
     <div class="prose">
       {{ content }}
     </div>
+    <nav class="post-nav" aria-label="More posts">
+      {% if page.next %}<a class="newer" href="{{ page.next.url | relative_url }}"><small>Newer</small>{{ page.next.title }}</a>{% else %}<span></span>{% endif %}
+      {% if page.previous %}<a class="older" href="{{ page.previous.url | relative_url }}"><small>Older</small>{{ page.previous.title }}</a>{% endif %}
+    </nav>
   </div>
 </article>

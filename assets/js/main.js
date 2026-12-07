@@ -53,3 +53,34 @@ document.querySelectorAll('.has-dropdown').forEach((li) => {
     document.querySelectorAll('.has-dropdown.open').forEach((x) => { if (x !== li) x.classList.remove('open'); });
   });
 });
+
+// Contact form: sends to the Google Apps Script set in _config.yml
+document.querySelectorAll('form.contact-form').forEach((form) => {
+  const status = form.querySelector('.form-status');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const f = new FormData(form);
+    const data = {
+      type: 'contact', first: f.get('first_name'), last: f.get('last_name'), phone: f.get('phone'),
+      email: f.get('email'), newsletter: !!f.get('newsletter'), topic: f.get('topic'),
+      message: f.get('message'), company: f.get('company'), page: location.href,
+    };
+    const endpoint = form.dataset.endpoint;
+    const btn = form.querySelector('button[type=submit]');
+    if (!endpoint) {
+      status.textContent = 'This form is not connected yet. Please email garrett.austen@radicalmindsacademy.org or call (307) 200-8928.';
+      return;
+    }
+    btn.disabled = true; status.textContent = 'Sending…';
+    try {
+      const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || 'Failed');
+      form.reset();
+      status.textContent = 'Thanks! We got your message and will be in touch soon.';
+    } catch (err) {
+      status.textContent = 'Something went wrong. Please email garrett.austen@radicalmindsacademy.org or call (307) 200-8928.';
+    } finally { btn.disabled = false; }
+  });
+});

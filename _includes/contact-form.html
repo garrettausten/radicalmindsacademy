@@ -1,6 +1,6 @@
 {% comment %}
-  The contact form. Squarespace forms only work on Squarespace, so this form needs a new place to send submissions.
-  FORM_ENDPOINT below is a placeholder until that service is chosen.
+  The contact form. It sends to the Google Apps Script set in _config.yml (google_script_url),
+  which logs it to the "Contact" tab of the Sheet and emails Garrett.
 {% endcomment %}
 <section class="section learn-more">
   <div class="container learn-grid">
@@ -12,7 +12,7 @@
     </div>
     <div>
       <h2 class="display"><span class="teal">Ready to</span> <span class="purple">learn</span> <span class="teal">more about</span> <span class="purple">RadAcad?</span></h2>
-      <form class="contact-form" action="FORM_ENDPOINT" method="POST">
+      <form class="contact-form" data-endpoint="{{ site.google_script_url }}" novalidate>
         <div class="field-row">
           <label><span>First Name <em>(required)</em></span><input name="first_name" required></label>
           <label><span>Last Name <em>(required)</em></span><input name="last_name" required></label>
@@ -22,7 +22,9 @@
         <label class="check"><input type="checkbox" name="newsletter" value="yes"> Sign up for news and updates</label>
         <label><span>How can we help? <em>(required)</em></span><input name="topic" required></label>
         <label><span>Tell us a little about what you're looking for. <em>(required)</em></span><textarea name="message" rows="4" required></textarea></label>
+        <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn-teal" type="submit">Submit</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
   </div>
