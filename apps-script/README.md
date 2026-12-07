@@ -11,18 +11,16 @@ This is a copy of Hannah's plan builder script. The live Squarespace site keeps 
 
 Do this signed in to Garrett's Google account, because the emails come from whoever sets it up.
 
-1. In Google Drive, create a new Google Sheet called **RadAcad Website Leads (new site)**.
-2. In the Sheet, open **Extensions > Apps Script**.
-3. Delete what's there, paste in all of `Code.gs` from this folder, and click **Save**.
+1. Open the Google spreadsheet where the current plan builder saves responses. Confirm the **Leads** tab contains the expected plan columns. Copy the spreadsheet ID, the part of its address between `/spreadsheets/d/` and `/edit`.
+2. In the [Apps Script dashboard](https://script.google.com/home), create a **New project** for the rebuilt website. Paste this folder's `Code.gs` into the new project's code editor and save. The current plan builder can keep using its existing deployment.
+3. In the new project's **Project Settings**, add the script property `RESPONSE_SPREADSHEET_ID` and enter the ID from step 1. The account deploying the web app needs edit access to that spreadsheet.
 4. In the function menu at the top, pick **setup** and click **Run**. Approve the permissions it asks for.
 5. Click **Deploy > New deployment**. Choose the type **Web app**. Set **Execute as** to **Me** and **Who has access** to **Anyone**. Click **Deploy**.
 6. Copy the **Web app URL**. It ends in `/exec`.
-7. Paste that URL in two places in this repository:
-   - `_config.yml`, on the `google_script_url:` line
-   - `assets/plan-builder/plans.json`, on the `"endpoint":` line
-8. Push the change. To test, open the URL from step 6 in a browser. It should say `{"ok":true...}`.
+7. Use that URL for `google_script_url` in `_config.yml` (homepage) and `settings.endpoint` in `assets/plan-builder/plans.json` (rebuilt plan builder). Both settings can be tested in a local build before publishing.
+8. To verify delivery, send one labeled test inquiry and one test plan using a test email address you control. Confirm the inquiry appears in **Contact**, the plan appears in **Leads**, and the expected emails arrive. The **Contact** tab is created on its first submission. The web app's status page only confirms that the deployment responds.
 
-Until step 7 is done, both forms run in preview mode and send nothing.
+Each form runs in preview mode while its URL is empty.
 
 ## Changing the script later
 

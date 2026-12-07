@@ -233,6 +233,11 @@ h2.display { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
 .post-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
 .post-card div { padding: 18px 20px 22px; }
 .post-card h2 { font-size: 1.35rem; margin: 0; }
+.featured-posts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; }
+.featured-posts img { aspect-ratio: auto; }
+.featured-posts h3 { font: 700 1.35rem/1.25 var(--body); color: var(--ink); }
+.featured-posts .read-more { display: inline-block; margin: .5rem 0; padding: .5rem 1.1rem; background: linear-gradient(115deg, #79608d, #477a7b); color: white; border-radius: 2rem; font-size: .875rem; font-weight: 600; }
+.featured-posts time { display: block; }
 
 @media (max-width: 900px) {
   .band.cols { flex-direction: column; gap: 20px; }

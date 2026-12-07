@@ -19,8 +19,19 @@ permalink: /blogs-and-articles
 <div class="band band-narrow">
 <h2><strong>Blogs</strong></h2>
 </div>
-<div class="band band-full">
-<!-- summary block --><p>Featured November 5, 2026 A Radical Halloween November 5, 2026 Read more → November 5, 2026 October 16, 2026 Eat The Lab! October 16, 2026 Read more → October 16, 2026 October 12, 2026 “The Best Games Club Ever!” October 12, 2026 Read more → October 12, 2026 October 6, 2026 The Legend of Rock and Stick October 6, 2026 Read more → October 6, 2026 September 4, 2026 Smiles and Soap Bubbles September 4, 2026 Read more → September 4, 2026 September 4, 2026 Welcome Back to School! September 4, 2026 Read more → September 4, 2026</p>
+<div class="post-list featured-posts">
+  {% for post in site.posts limit: 6 %}
+  <a class="post-card" href="{{ site.baseurl }}{{ post.url }}">
+    {% if post.image and post.image != "" %}
+    <img src="{{ post.image | replace: 'http://', 'https://' | escape }}" alt="{{ post.image_alt | default: post.title | escape }}" loading="lazy">
+    {% endif %}
+    <div>
+      <h3>{{ post.title | escape }}</h3>
+      <span class="read-more">Read more →</span>
+      <time class="post-meta" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+    </div>
+  </a>
+  {% endfor %}
 </div>
 </div>
 </section>

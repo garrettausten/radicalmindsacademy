@@ -6,12 +6,8 @@
  * This is a COPY of Hannah's plan builder script, for the new GitHub site only.
  * The live Squarespace site keeps using Hannah's original deployment.
  *
- * Setup (see README):
- *  1. Create a Google Sheet called "RadAcad Plan Builder Leads".
- *  2. Extensions → Apps Script. Paste this file in as Code.gs.
- *  3. Run setup() once and approve permissions.
- *  4. Deploy → New deployment → Web app. Execute as: Me. Who has access: Anyone.
- *  5. Paste the web app URL into "endpoint" in public/plans.json.
+ * See README.md to connect this script to the plan builder's response spreadsheet
+ * and configure the two forms with its web app URL.
  *
  * Whoever deploys is who the emails come FROM. Deploy from Garrett's account if you can.
  */
@@ -37,8 +33,14 @@ var HEADERS = [
   'Notes', 'Page', 'Status'
 ];
 
-/** Run once from the editor to create the Leads tab and approve email permissions. */
+/** Run from the editor to select the response Sheet and authorize the script. */
 function setup() {
+  var properties = PropertiesService.getScriptProperties();
+  if (!properties.getProperty('RESPONSE_SPREADSHEET_ID')) {
+    var boundSheet = SpreadsheetApp.getActiveSpreadsheet();
+    if (!boundSheet) throw new Error('Set RESPONSE_SPREADSHEET_ID in Project Settings before running setup.');
+    properties.setProperty('RESPONSE_SPREADSHEET_ID', boundSheet.getId());
+  }
   getLeadsSheet_();
   Logger.log('Ready. Emails will send from: ' + Session.getEffectiveUser().getEmail() +
              '. Daily email quota left: ' + MailApp.getRemainingDailyQuota());
@@ -195,7 +197,7 @@ function handleContact_(d) {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var ss = getResponseSpreadsheet_();
     var sheet = ss.getSheetByName(CONFIG.CONTACT_SHEET_NAME) || ss.insertSheet(CONFIG.CONTACT_SHEET_NAME);
     if (sheet.getLastRow() === 0) {
       sheet.getRange(1, 1, 1, CONTACT_HEADERS.length).setValues([CONTACT_HEADERS]).setFontWeight('bold');
@@ -229,8 +231,14 @@ function handleContact_(d) {
 
 /* ---------- helpers ---------- */
 
+function getResponseSpreadsheet_() {
+  var id = PropertiesService.getScriptProperties().getProperty('RESPONSE_SPREADSHEET_ID');
+  if (!id) throw new Error('Select a response spreadsheet and run setup before deployment.');
+  return SpreadsheetApp.openById(id);
+}
+
 function getLeadsSheet_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = getResponseSpreadsheet_();
   var sheet = ss.getSheetByName(CONFIG.SHEET_NAME) || ss.insertSheet(CONFIG.SHEET_NAME, 0);
   if (sheet.getLastRow() === 0) {
     sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
