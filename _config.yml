@@ -24,8 +24,8 @@ facebook_url: https://www.facebook.com/radicalmindsacademy/
 # Leave it empty and the forms run in preview mode: nothing is sent.
 google_script_url: ""
 
-# Where images live. This points at Squarespace for now and will switch to /assets/img once the images are copied over.
-img: https://images.squarespace-cdn.com/content/v1/67294ec369719d17500ac9d0
+# Images live in the repository at assets/img. Reference them as
+# {{ site.baseurl }}/assets/img/<filename>. Nothing loads from Squarespace any more.
 
 exclude:
   - CLAUDE.md

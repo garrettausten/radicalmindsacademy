@@ -26,29 +26,28 @@ permalink: /
   <div class="container">
     <h2 class="display gradient center">Why More Families Choose Radical Minds Academy</h2>
     <div class="feature-grid">
-      {% assign icon = "https://images.squarespace-cdn.com/content/67294ec369719d17500ac9d0" %}
       <div class="feature-card">
-        <img src="{{ icon }}/f9e0fe86-f858-428e-bff6-1626ea52dcea/learning+%281%29.png" alt="">
+        <img src="{{ site.baseurl }}/assets/img/learning-1-f9e0fe86.png" alt="">
         <h3>Flexible, Personalized Learning</h3>
         <p>Self-paced education tailored to your child’s goals, strengths, and schedule</p>
       </div>
       <div class="feature-card">
-        <img src="{{ icon }}/8b3ba101-81a3-413e-a264-d900e707b682/accountability.png" alt="">
+        <img src="{{ site.baseurl }}/assets/img/accountability-8b3ba101.png" alt="">
         <h3>Built-In Accountability</h3>
         <p>Daily coaching, progress tracking, and regular check-ins keep students on track</p>
       </div>
       <div class="feature-card">
-        <img src="{{ icon }}/a99d5b4a-ef10-4d13-bbec-1d449b7e46a4/secure-shield.png" alt="">
+        <img src="{{ site.baseurl }}/assets/img/secure-shield-a99d5b4a.png" alt="">
         <h3>Support Beyond Academics</h3>
         <p>Independence and executive function skills to prepare students for college, academic challenges, and real-world responsibilities</p>
       </div>
       <div class="feature-card">
-        <img src="{{ icon }}/3b597686-1764-4118-a086-e0c9e617d17b/community.png" alt="">
+        <img src="{{ site.baseurl }}/assets/img/community-3b597686.png" alt="">
         <h3>A Real Community in Jackson</h3>
         <p>Supportive, in-person environment with like-minded families and peers</p>
       </div>
       <div class="feature-card">
-        <img src="{{ icon }}/82377d6c-108f-4ee5-b690-0b0e535fd25e/spirit.png" alt="">
+        <img src="{{ site.baseurl }}/assets/img/spirit-82377d6c.png" alt="">
         <h3>Designed for Modern Families</h3>
         <p>Ideal for homeschool, online school, athletes, and non-traditional learners</p>
       </div>
@@ -79,22 +78,22 @@ permalink: /
     <h2 class="display gradient center">Tailored Learning Plans for Every Student - Enroll Today</h2>
     <div class="steps">
       <a class="step step-1" href="{{ site.baseurl }}/how-to-enroll">
-        <span class="step-icon"><img src="{{ icon }}/ff83c210-bb67-46a2-8a21-506af4cb064d/contact.png" alt=""></span>
+        <span class="step-icon"><img src="{{ site.baseurl }}/assets/img/contact-ff83c210.png" alt=""></span>
         <h3>Reach Out</h3>
         <p>Contact us by phone, email, or our online form to start your enrollment process.</p>
       </a>
       <a class="step step-2" href="{{ site.baseurl }}/getstarted">
-        <span class="step-icon"><img src="{{ icon }}/1c7798ee-55f3-4b5b-88ba-5cc536ae8e55/event.png" alt=""></span>
+        <span class="step-icon"><img src="{{ site.baseurl }}/assets/img/event-1c7798ee.png" alt=""></span>
         <h3>Free Consultation</h3>
         <p>We'll meet with your family to understand your goals and develop several customized education plan options aligned with your needs and budget.</p>
       </a>
       <a class="step step-3" href="{{ site.baseurl }}/education-plans">
-        <span class="step-icon"><img src="{{ icon }}/1c7798ee-55f3-4b5b-88ba-5cc536ae8e55/event.png" alt=""></span>
+        <span class="step-icon"><img src="{{ site.baseurl }}/assets/img/event-1c7798ee.png" alt=""></span>
         <h3>Choose Your Plan</h3>
         <p>Select the option that best fits your family's needs—online school support, small-group classes, one-on-one instruction, or a hybrid of these options.</p>
       </a>
       <a class="step step-4" href="{{ site.baseurl }}/getstarted">
-        <span class="step-icon"><img src="{{ icon }}/68ae9ff0-149d-4f1d-b773-fcd969a52173/reading-book.png" alt=""></span>
+        <span class="step-icon"><img src="{{ site.baseurl }}/assets/img/reading-book-68ae9ff0.png" alt=""></span>
         <h3>Start Learning</h3>
         <p>Complete enrollment, meet your instructors and coaches, and begin your child's journey with us.</p>
       </a>
@@ -110,10 +109,10 @@ permalink: /
   <div class="carousel" data-carousel>
     <button class="carousel-btn prev" aria-label="Previous">&larr;</button>
     <div class="carousel-track">
-      {% assign acts = "ROCK CLIMBING AT THE REC CENTER|e21f7974-7230-4072-8ec7-11c0485e11a1/SackettJoey-RadicalAcademy-Winter2025-39.jpg,BACKCOUNTRY SKIING|90ddbb2d-076d-43df-8723-94c779a9beec/BackcountrySkiing.jpg,SNOW MOBILING|4618d262-010a-4c62-9c0d-4eb14b0cee38/Snowmobiing.JPG,FRIDAY FIELD TRIPS|fa388b32-c609-4513-9e39-d31329fa8f27/FridayFieldTrips.jpg,POWDER DAYS|2b1573df-403d-4a2a-957b-f63a379313ac/PowderDays.jpg" | split: "," %}
+      {% assign acts = "ROCK CLIMBING AT THE REC CENTER|sackettjoey-radicalacademy-winter2025-39-e21f7974.jpg,BACKCOUNTRY SKIING|backcountryskiing-90ddbb2d.jpg,SNOW MOBILING|snowmobiing-4618d262.jpg,FRIDAY FIELD TRIPS|fridayfieldtrips-fa388b32.jpg,POWDER DAYS|powderdays-2b1573df.jpg" | split: "," %}
       {% for a in acts %}{% assign parts = a | split: "|" %}
       <figure class="slide">
-        <img src="{{ site.img }}/{{ parts[1] }}?format=750w" alt="{{ parts[0] | capitalize }}" loading="lazy">
+        <img src="{{ site.baseurl }}/assets/img/{{ parts[1] }}" alt="{{ parts[0] | capitalize }}" loading="lazy">
         <figcaption>{{ parts[0] }}</figcaption>
       </figure>
       {% endfor %}
